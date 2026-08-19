@@ -1,0 +1,1144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services | LAMO{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+        --green: #087f5b;
+        --deep-green: #07543f;
+        --mint: #eaf8f2;
+        --dark: #17231f;
+        --muted: #74817c;
+        --border: #e3eee9;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #f8fbfa;
+        color: var(--dark);
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .services-hero {
+        position: relative;
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(3, 55, 42, .82) 0%,
+                rgba(3, 55, 42, .60) 40%,
+                rgba(3, 55, 42, .20) 72%,
+                rgba(3, 55, 42, .05) 100%
+            ),
+            url("{% static 'img/image.png' %}");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .services-hero-content {
+        position: relative;
+        z-index: 3;
+        width: min(680px, 90%);
+        margin-left: clamp(25px, 9vw, 140px);
+        padding-top: 50px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 9px 16px;
+        border-radius: 50px;
+
+        color: white;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.25);
+
+        font-size: 13px;
+        font-weight: 700;
+
+        backdrop-filter: blur(10px);
+    }
+
+    .services-hero h1 {
+        margin: 22px 0 18px;
+
+        color: white;
+        font-size: clamp(44px, 6vw, 78px);
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -3px;
+    }
+
+    .services-hero h1 span {
+        color: #9ff0cc;
+    }
+
+    .services-hero p {
+        max-width: 600px;
+        margin: 0;
+
+        color: rgba(255,255,255,.86);
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    /* SEARCH */
+
+    .hero-search {
+        display: flex;
+        align-items: center;
+
+        max-width: 590px;
+        height: 60px;
+
+        margin-top: 30px;
+        padding: 6px;
+
+        background: white;
+        border-radius: 15px;
+
+        box-shadow: 0 18px 45px rgba(0,0,0,.18);
+    }
+
+    .hero-search i {
+        margin-left: 16px;
+        color: var(--green);
+        font-size: 20px;
+    }
+
+    .hero-search input {
+        flex: 1;
+
+        height: 100%;
+        padding: 0 14px;
+
+        border: none;
+        outline: none;
+
+        font-size: 14px;
+        color: var(--dark);
+    }
+
+    .hero-search button {
+        height: 48px;
+        padding: 0 20px;
+
+        border: none;
+        border-radius: 11px;
+
+        background: var(--green);
+        color: white;
+
+        font-weight: 700;
+        cursor: pointer;
+
+        transition: .25s ease;
+    }
+
+    .hero-search button:hover {
+        background: var(--deep-green);
+        transform: translateY(-1px);
+    }
+
+    /* HERO BOTTOM */
+
+    .hero-wave {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+
+        width: 100%;
+        height: 85px;
+
+        z-index: 4;
+    }
+
+    .hero-wave svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .hero-wave path {
+        fill: #f8fbfa;
+    }
+
+    /* =========================================================
+       SERVICES SECTION
+       ========================================================= */
+
+    .services-section {
+        padding: 75px 0 90px;
+    }
+
+    .services-heading {
+        max-width: 720px;
+        margin: 0 auto 45px;
+        text-align: center;
+    }
+
+    .services-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        color: var(--green);
+
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .services-heading h2 {
+        margin: 12px 0 12px;
+
+        color: var(--dark);
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 900;
+        letter-spacing: -1.5px;
+    }
+
+    .services-heading h2 span {
+        color: var(--green);
+    }
+
+    .services-heading p {
+        margin: 0;
+
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* FILTERS */
+
+    .service-filters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 9px;
+
+        margin-bottom: 35px;
+    }
+
+    .filter-btn {
+        padding: 9px 17px;
+
+        border: 1px solid var(--border);
+        border-radius: 50px;
+
+        background: white;
+        color: #66736e;
+
+        font-size: 13px;
+        font-weight: 700;
+
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+    }
+
+    /* =========================================================
+       SERVICE GRID
+       ========================================================= */
+
+    .services-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 25px;
+    }
+
+    .service-card {
+        position: relative;
+
+        overflow: hidden;
+
+        background: white;
+
+        border: 1px solid var(--border);
+        border-radius: 20px;
+
+        box-shadow:
+            0 8px 25px rgba(12,55,42,.045);
+
+        transition: .35s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+
+        border-color: #cce3d9;
+
+        box-shadow:
+            0 20px 45px rgba(12,55,42,.12);
+    }
+
+    /* IMAGE */
+
+    .service-image {
+        position: relative;
+
+        height: 225px;
+
+        overflow: hidden;
+
+        background: #eaf7f1;
+    }
+
+    .service-image img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        transition: .5s ease;
+    }
+
+    .service-card:hover .service-image img {
+        transform: scale(1.07);
+    }
+
+    .service-image::after {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background:
+            linear-gradient(
+                180deg,
+                transparent 55%,
+                rgba(0,0,0,.20)
+            );
+
+        pointer-events: none;
+    }
+
+    /* BADGES */
+
+    .service-badge {
+        position: absolute;
+        z-index: 3;
+
+        top: 15px;
+        left: 15px;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+
+        padding: 7px 11px;
+
+        border-radius: 50px;
+
+        background: rgba(255,255,255,.92);
+        color: var(--green);
+
+        font-size: 11px;
+        font-weight: 800;
+
+        backdrop-filter: blur(8px);
+    }
+
+    .featured-badge {
+        position: absolute;
+        z-index: 3;
+
+        top: 15px;
+        right: 15px;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+
+        padding: 7px 11px;
+
+        border-radius: 50px;
+
+        background: #fff4dc;
+        color: #b96b00;
+
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    /* CONTENT */
+
+    .service-content {
+        padding: 22px;
+    }
+
+    .service-content h3 {
+        margin: 0 0 9px;
+
+        color: var(--dark);
+
+        font-size: 20px;
+        font-weight: 850;
+    }
+
+    .service-description {
+        height: 48px;
+
+        margin: 0;
+
+        color: var(--muted);
+
+        font-size: 13px;
+        line-height: 1.6;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+
+        overflow: hidden;
+    }
+
+    .service-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 10px;
+
+        margin-top: 20px;
+        padding-top: 17px;
+
+        border-top: 1px solid #edf3f0;
+    }
+
+    .availability {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        color: #087f5b;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .availability span {
+        width: 7px;
+        height: 7px;
+
+        border-radius: 50%;
+
+        background: #20a779;
+
+        box-shadow: 0 0 0 4px rgba(32,167,121,.10);
+    }
+
+    .view-service {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 10px 15px;
+
+        border-radius: 10px;
+
+        background: var(--green);
+        color: white;
+
+        text-decoration: none;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        transition: .25s ease;
+    }
+
+    .view-service:hover {
+        background: var(--deep-green);
+        color: white;
+        transform: translateX(2px);
+    }
+
+    /* EMPTY */
+
+    .empty-services {
+        padding: 70px 20px;
+
+        text-align: center;
+
+        background: white;
+
+        border: 1px solid var(--border);
+        border-radius: 20px;
+    }
+
+    .empty-services i {
+        font-size: 50px;
+        color: #9ab5aa;
+    }
+
+    .empty-services h3 {
+        margin-top: 15px;
+        font-weight: 800;
+    }
+
+    .empty-services p {
+        color: var(--muted);
+    }
+
+    /* =========================================================
+       CTA
+       ========================================================= */
+
+    .service-cta {
+        position: relative;
+
+        margin-top: 30px;
+        padding: 55px 40px;
+
+        overflow: hidden;
+
+        border-radius: 25px;
+
+        background:
+            linear-gradient(
+                120deg,
+                #07543f,
+                #087f5b,
+                #0a936b
+            );
+
+        text-align: center;
+
+        color: white;
+    }
+
+    .service-cta::before {
+        content: "";
+
+        position: absolute;
+
+        width: 220px;
+        height: 220px;
+
+        right: -70px;
+        top: -100px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .service-cta h2 {
+        position: relative;
+
+        margin: 0 0 10px;
+
+        font-size: 32px;
+        font-weight: 900;
+    }
+
+    .service-cta p {
+        position: relative;
+
+        max-width: 620px;
+
+        margin: 0 auto 23px;
+
+        color: rgba(255,255,255,.78);
+
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .cta-btn {
+        position: relative;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 12px 20px;
+
+        border-radius: 11px;
+
+        background: white;
+        color: var(--green);
+
+        text-decoration: none;
+
+        font-size: 13px;
+        font-weight: 800;
+
+        transition: .25s ease;
+    }
+
+    .cta-btn:hover {
+        color: var(--deep-green);
+        transform: translateY(-3px);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 992px) {
+
+        .services-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+        .services-hero-content {
+            margin-left: 50px;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .services-hero {
+            min-height: 600px;
+
+            background-position: center;
+        }
+
+        .services-hero-content {
+            width: 90%;
+            margin: 0 auto;
+            padding-top: 70px;
+        }
+
+        .services-hero h1 {
+            font-size: 45px;
+            letter-spacing: -1.8px;
+        }
+
+        .services-hero p {
+            font-size: 15px;
+        }
+
+        .hero-search {
+            height: auto;
+            padding: 7px;
+        }
+
+        .hero-search input {
+            min-width: 0;
+        }
+
+        .hero-search button {
+            padding: 0 13px;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .services-section {
+            padding-top: 55px;
+        }
+
+        .service-cta {
+            padding: 40px 22px;
+        }
+
+        .service-cta h2 {
+            font-size: 27px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .hero-search {
+            flex-wrap: wrap;
+            background: rgba(255,255,255,.96);
+        }
+
+        .hero-search i {
+            margin-left: 12px;
+        }
+
+        .hero-search input {
+            height: 48px;
+        }
+
+        .hero-search button {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<section class="services-hero">
+
+    <div class="services-hero-content">
+
+        <span class="hero-badge">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+            LAMO SERVICES
+        </span>
+
+        <h1>
+            Services that
+            <br>
+            <span>make life easier.</span>
+        </h1>
+
+        <p>
+            Find trusted professionals for your everyday needs.
+            From home repairs to essential services, LAMO helps
+            you find the right person for the job.
+        </p>
+
+        <form class="hero-search" method="GET">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                name="q"
+                id="serviceSearch"
+                placeholder="What service do you need?"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- WAVE -->
+
+    <div class="hero-wave">
+
+        <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                d="
+                    M0,65
+                    C160,115
+                    310,15
+                    520,55
+                    C730,95
+                    850,115
+                    1060,50
+                    C1220,0
+                    1340,22
+                    1440,65
+                    L1440,120
+                    L0,120
+                    Z
+                "
+            ></path>
+
+        </svg>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+     ========================================================= -->
+
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="services-heading">
+
+            <span class="services-eyebrow">
+                <i class="bi bi-stars"></i>
+                WHAT WE OFFER
+            </span>
+
+            <h2>
+                Find the right service
+                <br>
+                <span>for your need.</span>
+            </h2>
+
+            <p>
+                Browse our trusted services and connect with
+                skilled professionals who are ready to help.
+            </p>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="service-filters">
+
+            <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+            >
+                All Services
+            </button>
+
+            <button
+                type="button"
+                class="filter-btn"
+                data-filter="featured"
+            >
+                <i class="bi bi-star-fill"></i>
+                Featured
+            </button>
+
+            <button
+                type="button"
+                class="filter-btn"
+                data-filter="available"
+            >
+                Available Now
+            </button>
+
+        </div>
+
+
+        {% if services %}
+
+        <div class="services-grid" id="servicesGrid">
+
+            {% for service in services %}
+
+            <article
+                class="service-card"
+                data-featured="{% if service.is_featured %}true{% else %}false{% endif %}"
+            >
+
+                <!-- IMAGE -->
+
+                <div class="service-image">
+
+                    {% if service.image %}
+
+                        <img
+                            src="{{ service.image.url }}"
+                            alt="{{ service.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div
+                            style="
+                                width:100%;
+                                height:100%;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                                background:linear-gradient(
+                                    135deg,
+                                    #e7f7ef,
+                                    #f7fbf9
+                                );
+                            "
+                        >
+
+                            <i
+                                class="{{ service.icon|default:'bi bi-tools' }}"
+                                style="
+                                    font-size:55px;
+                                    color:#087f5b;
+                                "
+                            ></i>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="service-badge">
+
+                        <i class="bi bi-tools"></i>
+
+                        Service
+
+                    </div>
+
+
+                    {% if service.is_featured %}
+
+                    <div class="featured-badge">
+
+                        <i class="bi bi-star-fill"></i>
+
+                        Featured
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- CONTENT -->
+
+                <div class="service-content">
+
+                    <h3>
+                        {{ service.name }}
+                    </h3>
+
+
+                    <p class="service-description">
+
+                        {{ service.description }}
+
+                    </p>
+
+
+                    <div class="service-card-footer">
+
+                        <div class="availability">
+
+                            <span></span>
+
+                            Available
+
+                        </div>
+
+
+                        {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'service_detail' service.id %}"
+                            class="view-service"
+                        >
+
+                            View Service
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                        {% else %}
+
+                        <a
+                            href="{% url 'register' %}?next={% url 'service_detail' service.id %}"
+                            class="view-service"
+                        >
+
+                            Get Started
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <!-- EMPTY -->
+
+        <div class="empty-services">
+
+            <i class="bi bi-tools"></i>
+
+            <h3>
+                No services available
+            </h3>
+
+            <p>
+                We are currently adding new services.
+                Please check again soon.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             CTA
+        ================================================== -->
+
+        <div class="service-cta">
+
+            <h2>
+                Can't find what you need?
+            </h2>
+
+            <p>
+                Tell us what kind of help you are looking for
+                and we will help you find the right professional.
+            </p>
+
+            <a
+                href="{% url 'contact' %}"
+                class="cta-btn"
+            >
+
+                Contact LAMO
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buttons =
+        document.querySelectorAll(".filter-btn");
+
+    const cards =
+        document.querySelectorAll(".service-card");
+
+
+    buttons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            buttons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            const filter =
+                this.dataset.filter;
+
+
+            cards.forEach(card => {
+
+                const featured =
+                    card.dataset.featured === "true";
+
+
+                if (filter === "all") {
+
+                    card.style.display = "";
+
+                }
+
+                else if (
+                    filter === "featured"
+                ) {
+
+                    card.style.display =
+                        featured ? "" : "none";
+
+                }
+
+                else if (
+                    filter === "available"
+                ) {
+
+                    card.style.display = "";
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* LIVE SEARCH */
+
+    const search =
+        document.getElementById("serviceSearch");
+
+    if (search) {
+
+        search.addEventListener("input", function () {
+
+            const value =
+                this.value.toLowerCase().trim();
+
+
+            cards.forEach(card => {
+
+                const name =
+                    card.querySelector("h3")
+                        .textContent
+                        .toLowerCase();
+
+                const description =
+                    card.querySelector(".service-description")
+                        .textContent
+                        .toLowerCase();
+
+
+                if (
+                    name.includes(value) ||
+                    description.includes(value)
+                ) {
+
+                    card.style.display = "";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+db.sqlite3
+*.log
+
+# Media uploaded by users
+media/
+
+# IDE
+.vscode/
+.idea/
+lamo_project.sql
+staticfiles/
+# OS
+.DS_Store
+Thumbs.db

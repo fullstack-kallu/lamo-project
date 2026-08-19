@@ -1,0 +1,1036 @@
+{% extends "dashboards/admin_dashboard.html" %}
+
+{% block title %}
+Users | LAMO
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* =========================================================
+   USERS PAGE
+   ========================================================= */
+
+    .users-page {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px 24px 30px;
+        box-sizing: border-box;
+    }
+
+
+    /* =========================================================
+   HEADER
+   ========================================================= */
+
+    .users-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .users-heading h2 {
+        margin: 0;
+        color: #17211d;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .users-heading p {
+        margin: 5px 0 0;
+        color: #7b8781;
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+   USER COUNT
+   ========================================================= */
+
+    .user-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 32px;
+        height: 28px;
+
+        padding: 0 10px;
+
+        border-radius: 20px;
+
+        background: #edf6f0;
+        color: #216247;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+   DESKTOP TABLE CARD
+   ========================================================= */
+
+    .users-table-card {
+        width: 100%;
+
+        background: #ffffff;
+
+        border: 1px solid #e6ece8;
+
+        border-radius: 14px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 2px 8px rgba(18, 60, 45, 0.04);
+    }
+
+
+    .users-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+
+    /* =========================================================
+   TABLE
+   ========================================================= */
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .users-table th {
+        padding: 14px 20px;
+
+        background: #f8faf9;
+
+        border-bottom: 1px solid #e6ece8;
+
+        color: #7b8781;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        text-align: left;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.7px;
+    }
+
+    .users-table td {
+        padding: 15px 20px;
+
+        border-bottom: 1px solid #f0f3f1;
+
+        color: #4d5953;
+
+        font-size: 13px;
+
+        vertical-align: middle;
+    }
+
+    .users-table tbody tr:hover {
+        background: #fbfdfc;
+    }
+
+    .users-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* =========================================================
+   USER INFO
+   ========================================================= */
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background: #dff3e8;
+        color: #123c2d;
+
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .user-details strong {
+        display: block;
+
+        color: #17211d;
+
+        font-size: 13px;
+        font-weight: 650;
+
+        word-break: break-word;
+    }
+
+    .user-details span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #9aa39e;
+
+        font-size: 10px;
+    }
+
+
+    /* =========================================================
+   EMAIL
+   ========================================================= */
+
+    .user-email {
+        color: #5f6b65;
+        word-break: break-word;
+    }
+
+
+    /* =========================================================
+   STATUS
+   ========================================================= */
+
+    .status {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding: 5px 10px;
+
+        border-radius: 20px;
+
+        font-size: 10px;
+        font-weight: 650;
+
+        white-space: nowrap;
+    }
+
+    .status::before {
+        content: "";
+
+        width: 6px;
+        height: 6px;
+
+        border-radius: 50%;
+    }
+
+    .status.active {
+        background: #eaf7ee;
+        color: #28754d;
+    }
+
+    .status.active::before {
+        background: #42a969;
+    }
+
+    .status.inactive {
+        background: #fff0f0;
+        color: #c75252;
+    }
+
+    .status.inactive::before {
+        background: #c75252;
+    }
+
+
+    /* =========================================================
+   EMPTY DESKTOP
+   ========================================================= */
+
+    .empty-users {
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 52px;
+        height: 52px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        margin: 0 auto 14px;
+
+        border-radius: 50%;
+
+        background: #f2f6f3;
+        color: #8da097;
+
+        font-size: 20px;
+    }
+
+    .empty-users h5 {
+        margin: 0;
+
+        color: #37413b;
+
+        font-size: 15px;
+    }
+
+    .empty-users p {
+        margin: 5px 0 0;
+
+        color: #9aa39e;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+   MOBILE LIST
+   ========================================================= */
+
+    .mobile-users-list {
+        display: none;
+    }
+
+
+    /* =========================================================
+   TABLET
+   ========================================================= */
+
+    @media (max-width: 1000px) {
+
+        .users-page {
+            max-width: 100%;
+            padding: 10px 18px 30px;
+        }
+
+        .users-table th,
+        .users-table td {
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+    }
+
+
+    /* =========================================================
+   MOBILE
+   ========================================================= */
+
+    @media (max-width: 768px) {
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .users-page {
+            width: 100%;
+            max-width: 100%;
+
+            margin: 0;
+
+            padding: 12px 12px 30px;
+
+            box-sizing: border-box;
+        }
+
+
+        /* HEADER */
+
+        .users-header {
+            width: 100%;
+
+            margin-bottom: 16px;
+
+            align-items: flex-start;
+        }
+
+        .users-heading {
+            min-width: 0;
+        }
+
+        .users-heading h2 {
+            font-size: 21px;
+            line-height: 1.2;
+        }
+
+        .users-heading p {
+            margin-top: 4px;
+
+            font-size: 11px;
+
+            line-height: 1.4;
+        }
+
+        .user-count {
+            min-width: 30px;
+            height: 27px;
+
+            padding: 0 9px;
+
+            font-size: 11px;
+        }
+
+
+        /* HIDE DESKTOP TABLE */
+
+        .users-table-card {
+            display: none;
+        }
+
+
+        /* SHOW MOBILE CARDS */
+
+        .mobile-users-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 11px;
+
+            width: 100%;
+        }
+
+
+        /* USER CARD */
+
+        .mobile-user-card {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 15px;
+
+            background: #ffffff;
+
+            border: 1px solid #e5ece8;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 3px 12px rgba(18, 60, 45, 0.05);
+        }
+
+
+        /* USER TOP */
+
+        .mobile-user-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding-bottom: 13px;
+
+            border-bottom: 1px solid #edf1ef;
+        }
+
+
+        .mobile-user-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 0;
+        }
+
+
+        .mobile-user-avatar {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #dff3e8;
+
+            color: #123c2d;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        .mobile-user-name {
+            min-width: 0;
+        }
+
+
+        .mobile-user-name strong {
+            display: block;
+
+            color: #17211d;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+
+        .mobile-user-name span {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #9aa39e;
+
+            font-size: 10px;
+        }
+
+
+        /* DETAILS */
+
+        .mobile-user-details {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0;
+        }
+
+
+        .mobile-detail-row {
+            display: grid;
+
+            grid-template-columns: 75px minmax(0, 1fr);
+
+            align-items: center;
+
+            min-height: 42px;
+
+            border-bottom: 1px solid #f0f3f1;
+        }
+
+
+        .mobile-detail-row:last-child {
+            border-bottom: none;
+        }
+
+
+        .mobile-detail-label {
+            color: #7b8781;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .mobile-detail-value {
+            min-width: 0;
+
+            color: #4d5953;
+
+            font-size: 11px;
+
+            word-break: break-word;
+        }
+
+
+        /* MOBILE STATUS */
+
+        .mobile-user-top .status {
+            flex-shrink: 0;
+
+            font-size: 9px;
+
+            padding: 5px 9px;
+        }
+
+
+        /* MOBILE EMPTY */
+
+        .mobile-empty {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 50px 18px;
+
+            background: #ffffff;
+
+            border: 1px solid #e5ece8;
+
+            border-radius: 13px;
+
+            text-align: center;
+        }
+
+
+        .mobile-empty .empty-icon {
+            width: 48px;
+            height: 48px;
+
+            font-size: 18px;
+        }
+
+
+        .mobile-empty h5 {
+            font-size: 14px;
+        }
+
+
+        .mobile-empty p {
+            font-size: 11px;
+        }
+    }
+
+
+    /* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+    @media (max-width: 420px) {
+
+        .users-page {
+            padding: 10px 9px 25px;
+        }
+
+
+        .users-heading h2 {
+            font-size: 19px;
+        }
+
+
+        .users-heading p {
+            font-size: 10px;
+        }
+
+
+        .mobile-users-list {
+            gap: 9px;
+        }
+
+
+        .mobile-user-card {
+            padding: 13px;
+
+            border-radius: 12px;
+        }
+
+
+        .mobile-user-avatar {
+            width: 38px;
+            height: 38px;
+
+            font-size: 13px;
+        }
+
+
+        .mobile-user-name strong {
+            font-size: 12px;
+        }
+
+
+        .mobile-user-name span {
+            font-size: 9px;
+        }
+
+
+        .mobile-detail-row {
+            grid-template-columns: 68px minmax(0, 1fr);
+
+            min-height: 40px;
+        }
+
+
+        .mobile-detail-label {
+            font-size: 8px;
+        }
+
+
+        .mobile-detail-value {
+            font-size: 10px;
+        }
+
+
+        .mobile-user-top .status {
+            font-size: 8px;
+
+            padding: 4px 8px;
+        }
+
+    }
+</style>
+
+
+<div class="users-page">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="users-header">
+
+        <div class="users-heading">
+
+            <h2>
+                Users
+            </h2>
+
+            <p>
+                Manage registered LAMO users.
+            </p>
+
+        </div>
+
+
+        <span class="user-count">
+            {{ users|length }}
+        </span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DESKTOP TABLE
+         ===================================================== -->
+
+    <div class="users-table-card">
+
+        <div class="users-table-wrapper">
+
+            <table class="users-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Joined
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+
+                        <!-- USER -->
+
+                        <td>
+
+                            <div class="user-info">
+
+                                <div class="user-avatar">
+
+                                    {{ user.username|first|upper }}
+
+                                </div>
+
+
+                                <div class="user-details">
+
+                                    <strong>
+                                        {{ user.username }}
+                                    </strong>
+
+                                    <span>
+                                        User #{{ user.id }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            <span class="user-email">
+
+                                {{ user.email|default:"—" }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if user.is_active %}
+
+                            <span class="status active">
+                                Active
+                            </span>
+
+                            {% else %}
+
+                            <span class="status inactive">
+                                Inactive
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- JOINED -->
+
+                        <td>
+
+                            {% if user.date_joined %}
+
+                            {{ user.date_joined|date:"d M Y" }}
+
+                            {% else %}
+
+                            —
+
+                            {% endif %}
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4">
+
+                            <div class="empty-users">
+
+                                <div class="empty-icon">
+
+                                    <i class="bi bi-people"></i>
+
+                                </div>
+
+                                <h5>
+                                    No users found
+                                </h5>
+
+                                <p>
+                                    Registered users will appear here.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MOBILE USERS
+         ===================================================== -->
+
+    <div class="mobile-users-list">
+
+        {% for user in users %}
+
+        <div class="mobile-user-card">
+
+
+            <!-- USER HEADER -->
+
+            <div class="mobile-user-top">
+
+                <div class="mobile-user-info">
+
+                    <div class="mobile-user-avatar">
+
+                        {{ user.username|first|upper }}
+
+                    </div>
+
+
+                    <div class="mobile-user-name">
+
+                        <strong>
+                            {{ user.username }}
+                        </strong>
+
+                        <span>
+                            User #{{ user.id }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% if user.is_active %}
+
+                <span class="status active">
+                    Active
+                </span>
+
+                {% else %}
+
+                <span class="status inactive">
+                    Inactive
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- USER DETAILS -->
+
+            <div class="mobile-user-details">
+
+
+                <!-- EMAIL -->
+
+                <div class="mobile-detail-row">
+
+                    <span class="mobile-detail-label">
+                        Email
+                    </span>
+
+                    <span class="mobile-detail-value">
+
+                        {{ user.email|default:"—" }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- JOINED -->
+
+                <div class="mobile-detail-row">
+
+                    <span class="mobile-detail-label">
+                        Joined
+                    </span>
+
+                    <span class="mobile-detail-value">
+
+                        {% if user.date_joined %}
+
+                        {{ user.date_joined|date:"d M Y" }}
+
+                        {% else %}
+
+                        —
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- MOBILE EMPTY -->
+
+        <div class="mobile-empty">
+
+            <div class="empty-icon">
+
+                <i class="bi bi-people"></i>
+
+            </div>
+
+            <h5>
+                No users found
+            </h5>
+
+            <p>
+                Registered users will appear here.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

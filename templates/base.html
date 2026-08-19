@@ -1,0 +1,3161 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    {% block title %}
+    LAMO | Labour Management System
+    {% endblock %}
+  </title>
+
+
+  <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+  <!-- =====================================================
+         BOOTSTRAP ICONS
+    ====================================================== -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+  <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+
+  <!-- =====================================================
+         AOS ANIMATION
+    ====================================================== -->
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+  <!-- =====================================================
+         RAZORPAY CHECKOUT (DISABLED)
+    ====================================================== -->
+  <!-- <script src="https://checkout.razorpay.com/v1/checkout.js"></script> -->
+
+
+  <style>
+    /* =====================================================
+           ROOT VARIABLES
+        ====================================================== */
+
+    :root {
+
+      --primary: #16a34a;
+
+      --primary-hover: #15803d;
+
+      --dark-green: #042f1f;
+
+      --text-dark: #1f2937;
+
+      --text-muted: #6b7280;
+
+      --bg-light: #f9fafb;
+
+    }
+
+
+    /* =====================================================
+           BODY
+        ====================================================== */
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+
+      font-family: "Poppins", sans-serif;
+
+      color: var(--text-dark);
+
+      background-color: #ffffff;
+
+      overflow-x: hidden;
+
+      margin: 0;
+
+    }
+
+
+    a {
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+           GLOBAL TYPOGRAPHY
+        ====================================================== */
+
+    .section-subtitle {
+
+      color: var(--primary);
+
+      font-weight: 600;
+
+      font-size: 0.85rem;
+
+      letter-spacing: 1.5px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 0.5rem;
+
+      display: block;
+
+    }
+
+
+    .section-title {
+
+      font-weight: 700;
+
+      font-size: 2.25rem;
+
+      color: var(--text-dark);
+
+      margin-bottom: 1rem;
+
+    }
+
+
+    /* =====================================================
+           SITE HEADER
+        ====================================================== */
+
+    .site-header {
+
+      position: relative;
+
+      background-color: var(--dark-green);
+
+      border-bottom-left-radius: 40% 40px;
+
+      border-bottom-right-radius: 40% 40px;
+
+      overflow: visible;
+
+    }
+
+
+    /* =====================================================
+           MAIN NAVBAR
+
+           IMPORTANT:
+           The navbar itself has NO oval border.
+
+           The oval belongs to .nav-pill.
+        ====================================================== */
+
+    .navbar {
+
+      position: fixed;
+
+      top: 18px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      width: calc(100% - 55px);
+
+      max-width: 1750px;
+
+      padding: 0.35rem 0;
+
+      z-index: 1050;
+
+      background: transparent;
+
+      border: none;
+
+      box-shadow: none;
+
+      transition: all 0.35s ease;
+
+    }
+
+
+    /* =====================================================
+           NAVBAR INNER
+        ====================================================== */
+
+    .navbar>.container {
+
+      max-width: 100%;
+
+      padding-left: 0;
+
+      padding-right: 0;
+
+    }
+
+
+    /* =====================================================
+           LOGO
+        ====================================================== */
+
+    .brand-logo {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.55rem;
+
+      color: #ffffff;
+
+      text-decoration: none;
+
+      flex-shrink: 0;
+
+      transition: all 0.3s ease;
+
+    }
+
+
+    .brand-logo:hover {
+
+      color: #ffffff;
+
+    }
+
+
+    .brand-icon-wrap {
+
+      width: 44px;
+
+      height: 44px;
+
+      background: var(--primary);
+
+      border-radius: 9px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      position: relative;
+
+      font-size: 1.35rem;
+
+      flex-shrink: 0;
+
+    }
+
+
+    .brand-icon-wrap .bi-people-fill {
+
+      position: absolute;
+
+      font-size: 0.7rem;
+
+      color: white;
+
+      bottom: 7px;
+
+      right: 7px;
+
+    }
+
+
+    .brand-text-wrap {
+
+      display: flex;
+
+      flex-direction: column;
+
+      line-height: 1.1;
+
+    }
+
+
+    .brand-name {
+
+      font-weight: 800;
+
+      font-size: 1.3rem;
+
+      letter-spacing: 1px;
+
+      color: #ffffff;
+
+      transition: color 0.3s ease;
+
+    }
+
+
+    .brand-sub {
+
+      font-size: 0.55rem;
+
+      color: #a7f3d0;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.5px;
+
+      transition: color 0.3s ease;
+
+    }
+
+
+    /* =====================================================
+           NAVBAR COLLAPSE
+        ====================================================== */
+
+    .navbar-collapse {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex: 1;
+
+      gap: 1.5rem;
+
+    }
+
+
+    /* =====================================================
+           MAIN OVAL NAVIGATION
+
+           THIS IS THE OVAL FROM YOUR DRAWING.
+        ====================================================== */
+
+    .nav-pill {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 0.28rem 0.42rem;
+
+      border-radius: 60px;
+
+      background:
+        rgba(255, 255, 255, 0.10);
+
+      border:
+        1px solid rgba(255, 255, 255, 0.45);
+
+      backdrop-filter: blur(16px);
+
+      -webkit-backdrop-filter: blur(16px);
+
+      box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.10);
+
+      transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+
+    }
+
+
+    /* =====================================================
+           NAV LIST
+        ====================================================== */
+
+    .nav-pill .navbar-nav {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 0.1rem;
+
+      margin: 0;
+
+    }
+
+
+    /* =====================================================
+           NAV LINKS
+        ====================================================== */
+
+    .nav-pill .nav-link {
+
+      position: relative;
+
+      color:
+        rgba(255, 255, 255, 0.95) !important;
+
+      font-weight: 500;
+
+      font-size: 0.91rem;
+
+      padding:
+        0.55rem 0.85rem !important;
+
+      border-radius: 30px;
+
+      white-space: nowrap;
+
+      transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+
+    }
+
+
+    /* =====================================================
+           NAV HOVER
+        ====================================================== */
+
+    .nav-pill .nav-link:hover {
+
+      color: #ffffff !important;
+
+      background:
+        rgba(255, 255, 255, 0.12);
+
+      transform: translateY(-1px);
+
+    }
+
+
+    /* =====================================================
+           ACTIVE NAVIGATION
+
+           ONLY THE SELECTED ITEM GETS THIS SMALL PILL.
+        ====================================================== */
+
+    .nav-pill .nav-link.active {
+
+      color: #ffffff !important;
+
+      background:
+        rgba(255, 255, 255, 0.20);
+
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+
+        0 3px 12px rgba(0, 0, 0, 0.08);
+
+    }
+
+
+    /* =====================================================
+           ACTIVE GREEN DOT
+        ====================================================== */
+
+    .nav-pill .nav-link.active::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+
+      bottom: 4px;
+
+      transform:
+        translateX(-50%);
+
+      width: 5px;
+
+      height: 5px;
+
+      border-radius: 50%;
+
+      background: #4ade80;
+
+      box-shadow:
+        0 0 8px rgba(74, 222, 128, 0.8);
+
+    }
+
+
+    /* =====================================================
+           USER NOTIFICATION ICON
+       ====================================================== */
+
+    .notification-nav-link {
+
+      width: 42px;
+
+      height: 38px;
+
+      display: inline-flex !important;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 0.45rem !important;
+
+    }
+
+
+    .notification-nav-link i {
+
+      font-size: 1.05rem;
+
+      transition: transform 0.25s ease;
+
+    }
+
+
+    .notification-nav-link:hover i {
+
+      transform: scale(1.12);
+
+    }
+
+
+    .navbar.scrolled .notification-nav-link.active {
+
+      color: var(--primary) !important;
+
+    }
+
+
+    /* =====================================================
+           NAV ACTIONS
+           Login / Register stay OUTSIDE oval.
+        ====================================================== */
+
+    .nav-actions {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.7rem;
+
+      flex-shrink: 0;
+
+    }
+
+
+    /* =====================================================
+           LOGIN
+        ====================================================== */
+
+    .btn-login {
+
+      border:
+        1px solid rgba(255, 255, 255, 0.40);
+
+      color: #ffffff;
+
+      background:
+        rgba(255, 255, 255, 0.05);
+
+      padding:
+        0.48rem 1.15rem;
+
+      border-radius: 30px;
+
+      font-weight: 500;
+
+      font-size: 0.91rem;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      white-space: nowrap;
+
+      text-decoration: none;
+
+      transition: all 0.3s ease;
+
+    }
+
+
+    .btn-login:hover {
+
+      color: #ffffff;
+
+      background:
+        rgba(255, 255, 255, 0.13);
+
+      border-color:
+        rgba(255, 255, 255, 0.65);
+
+      transform: translateY(-1px);
+
+    }
+
+
+    /* =====================================================
+           REGISTER
+        ====================================================== */
+
+    .btn-register {
+
+      background: var(--primary);
+
+      border: 1px solid var(--primary);
+
+      color: #ffffff;
+
+      padding:
+        0.48rem 1.15rem;
+
+      border-radius: 30px;
+
+      font-weight: 600;
+
+      font-size: 0.91rem;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      white-space: nowrap;
+
+      text-decoration: none;
+
+      transition: all 0.3s ease;
+
+    }
+
+
+    .btn-register:hover {
+
+      background: var(--primary-hover);
+
+      border-color: var(--primary-hover);
+
+      color: #ffffff;
+
+      transform: translateY(-1px);
+
+    }
+
+
+    /* =====================================================
+           SCROLLED NAVBAR
+        ====================================================== */
+
+    .navbar.scrolled .nav-pill {
+
+      background:
+        rgba(255, 255, 255, 0.93);
+
+      border-color:
+        rgba(255, 255, 255, 0.85);
+
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.15);
+
+    }
+
+
+    /* =====================================================
+           SCROLLED NAV LINKS
+        ====================================================== */
+
+    .navbar.scrolled .nav-pill .nav-link {
+
+      color: #374151 !important;
+
+    }
+
+
+    .navbar.scrolled .nav-pill .nav-link:hover {
+
+      color: var(--primary) !important;
+
+      background:
+        rgba(22, 163, 74, 0.08);
+
+    }
+
+
+    .navbar.scrolled .nav-pill .nav-link.active {
+
+      color: var(--primary) !important;
+
+      background:
+        rgba(22, 163, 74, 0.11);
+
+      box-shadow:
+        inset 0 0 0 1px rgba(22, 163, 74, 0.15);
+
+    }
+
+
+    .navbar.scrolled .nav-pill .nav-link.active::after {
+
+      background: var(--primary);
+
+      box-shadow:
+        0 0 8px rgba(22, 163, 74, 0.5);
+
+    }
+
+
+    /* =====================================================
+           SCROLLED LOGO
+        ====================================================== */
+
+    .navbar.scrolled .brand-name {
+
+      color: #1f2937;
+
+    }
+
+
+    .navbar.scrolled .brand-logo {
+
+      color: #1f2937;
+
+    }
+
+
+    .navbar.scrolled .brand-sub {
+
+      color: var(--primary);
+
+    }
+
+
+    /* =====================================================
+           SCROLLED LOGIN
+        ====================================================== */
+
+    .navbar.scrolled .btn-login {
+
+      color: #374151;
+
+      border-color:
+        rgba(31, 41, 55, 0.25);
+
+      background:
+        rgba(255, 255, 255, 0.40);
+
+    }
+
+
+    .navbar.scrolled .btn-login:hover {
+
+      color: var(--primary);
+
+      border-color: var(--primary);
+
+      background:
+        rgba(22, 163, 74, 0.08);
+
+    }
+
+
+    /* =====================================================
+           GLOBAL RESPONSIVE FIXES
+       ====================================================== */
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .site-header,
+    main,
+    section,
+    footer {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .container,
+    .container-fluid {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    img,
+    svg,
+    video,
+    canvas,
+    iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .table-responsive,
+    .table-responsive-sm,
+    .table-responsive-md,
+    .table-responsive-lg,
+    .table-responsive-xl,
+    .table-responsive-xxl {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* =====================================================
+           MOBILE GLOBAL
+       ====================================================== */
+
+    @media (max-width: 767.98px) {
+
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .site-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      main,
+      section,
+      footer {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .container,
+      .container-fluid {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .row {
+        --bs-gutter-x: 1.5rem;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .row > [class*="col-"] {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+    }
+
+    /* =====================================================
+           MOBILE TOGGLE
+       ====================================================== */
+
+    .navbar-toggler {
+      color: #ffffff !important;
+    }
+
+    .navbar.scrolled .navbar-toggler {
+      color: #1f2937 !important;
+    }
+
+    /* =====================================================
+           MOBILE NAVBAR
+       ====================================================== */
+
+    @media (max-width: 991px) {
+
+      .navbar {
+        position: fixed;
+        top: 10px;
+        left: 12px;
+        width: calc(100% - 24px) !important;
+        max-width: none !important;
+        transform: none;
+        padding: 0.35rem 0;
+      }
+
+      .navbar > .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .navbar-collapse {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        background: rgba(4, 47, 31, 0.96);
+        border-radius: 18px;
+      }
+
+      .nav-pill {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 20px;
+        padding: 8px;
+      }
+
+      .nav-pill .navbar-nav {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-pill .nav-item {
+        width: 100%;
+      }
+
+      .nav-pill .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 0.7rem 1rem !important;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-login,
+      .btn-register {
+        flex: 1;
+        max-width: 180px;
+      }
+    }
+
+    /* =====================================================
+           VERY SMALL MOBILE
+       ====================================================== */
+
+    @media (max-width: 480px) {
+
+      .navbar {
+        width: calc(100% - 20px) !important;
+        left: 10px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .brand-icon-wrap {
+        width: 40px;
+        height: 40px;
+      }
+
+      .nav-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-login,
+      .btn-register {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+
+    .navbar-toggler {
+
+      color: #ffffff !important;
+
+    }
+
+
+    .navbar.scrolled .navbar-toggler {
+
+      color: #1f2937 !important;
+
+    }
+
+
+    /* =====================================================
+           MOBILE
+        ====================================================== */
+
+    @media (max-width: 991px) {
+
+      .navbar {
+
+        width: calc(100% - 24px);
+
+        top: 10px;
+
+      }
+
+
+      .navbar>.container {
+
+        padding-left: 0.75rem;
+
+        padding-right: 0.75rem;
+
+      }
+
+
+      .navbar-collapse {
+
+        margin-top: 12px;
+
+        padding: 12px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+      }
+
+
+      .nav-pill {
+
+        width: 100%;
+
+        border-radius: 25px;
+
+        padding: 8px;
+
+      }
+
+
+      .nav-pill .navbar-nav {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+      }
+
+
+      .nav-pill .nav-item {
+
+        width: 100%;
+
+      }
+
+
+      .nav-pill .nav-link {
+
+        width: 100%;
+
+        text-align: center;
+
+        padding:
+          0.7rem 1rem !important;
+
+      }
+
+
+      .nav-actions {
+
+        width: 100%;
+
+        justify-content: center;
+
+      }
+
+
+      .btn-login,
+      .btn-register {
+
+        flex: 1;
+
+        max-width: 180px;
+
+      }
+
+    }
+
+
+    /* =====================================================
+           VERY SMALL MOBILE
+        ====================================================== */
+
+    @media (max-width: 480px) {
+
+      .brand-sub {
+
+        display: none;
+
+      }
+
+
+      .brand-name {
+
+        font-size: 1.15rem;
+
+      }
+
+
+      .brand-icon-wrap {
+
+        width: 40px;
+
+        height: 40px;
+
+      }
+
+
+      .nav-actions {
+
+        flex-direction: column;
+
+      }
+
+
+      .btn-login,
+      .btn-register {
+
+        width: 100%;
+
+        max-width: none;
+
+      }
+
+    }
+
+
+
+
+
+    /* =====================================================
+           WORKER NAVBAR
+           Transparent at top, white after scrolling.
+        ====================================================== */
+
+    .worker-navbar {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      height: 106px;
+
+      padding: 0 36px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      z-index: 1100;
+
+      background: transparent;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+      transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+
+    }
+
+
+    .worker-navbar.scrolled {
+
+      background: rgba(255, 255, 255, 0.97);
+
+      border-bottom-color: #e5e9e7;
+
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+
+    }
+
+
+    /* WORKER BRAND */
+
+    .worker-brand {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      color: #ffffff;
+
+      text-decoration: none;
+
+      flex-shrink: 0;
+
+      transition: color 0.35s ease;
+
+    }
+
+
+    .worker-brand:hover {
+      color: #ffffff;
+    }
+
+
+    .worker-brand-icon {
+
+      position: relative;
+
+      width: 56px;
+      height: 56px;
+
+      border-radius: 12px;
+
+      background: #16a34a;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      color: #ffffff;
+
+      font-size: 25px;
+
+    }
+
+
+    .worker-brand-icon .bi-people-fill {
+
+      position: absolute;
+
+      right: 9px;
+      bottom: 9px;
+
+      font-size: 13px;
+
+    }
+
+
+    .worker-brand-text {
+
+      display: flex;
+      flex-direction: column;
+
+      line-height: 1;
+
+    }
+
+
+    .worker-brand-text strong {
+
+      font-size: 28px;
+
+      font-weight: 800;
+
+      letter-spacing: 0.5px;
+
+    }
+
+
+    .worker-brand-text small {
+
+      margin-top: 5px;
+
+      font-size: 9px;
+
+      font-weight: 600;
+
+      letter-spacing: 0.3px;
+
+      color: rgba(255, 255, 255, 0.75);
+
+      transition: color 0.35s ease;
+
+    }
+
+
+    .worker-navbar.scrolled .worker-brand {
+      color: #111827;
+    }
+
+
+    .worker-navbar.scrolled .worker-brand:hover {
+      color: #087f5b;
+    }
+
+
+    .worker-navbar.scrolled .worker-brand-text small {
+      color: #6b7280;
+    }
+
+
+    /* WORKER CENTER LABEL */
+
+    .worker-center-label {
+
+      position: absolute;
+
+      left: 200px;
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      padding: 12px 20px;
+
+      border-radius: 30px;
+
+      color: #ffffff;
+
+      background: rgba(255, 255, 255, 0.10);
+
+      border: 1px solid rgba(255, 255, 255, 0.30);
+
+      font-size: 16px;
+
+      font-weight: 700;
+
+      white-space: nowrap;
+
+      transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
+
+    }
+
+
+    .worker-center-label i {
+      margin-right: 7px;
+    }
+
+
+    .worker-navbar.scrolled .worker-center-label {
+
+      color: #123c2d;
+
+      background: #eef8f3;
+
+      border-color: #d7e9df;
+
+    }
+
+
+    /* WORKER LINKS */
+
+    .worker-nav-links {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 4px;
+
+      padding: 4px;
+
+      border-radius: 35px;
+
+      border: 1px solid rgba(255, 255, 255, 0.35);
+
+      background: rgba(255, 255, 255, 0.08);
+
+      transition:
+        background 0.35s ease,
+        border-color 0.35s ease;
+
+    }
+
+
+    .worker-nav-links a {
+
+      padding: 10px 24px;
+
+      border-radius: 28px;
+
+      color: #ffffff;
+
+      text-decoration: none;
+
+      font-size: 17px;
+
+      font-weight: 600;
+
+      transition:
+        color 0.25s ease,
+        background 0.25s ease;
+
+    }
+
+
+    .worker-nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+
+    .worker-nav-links a.active {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+
+    .worker-navbar.scrolled .worker-nav-links {
+
+      background: #f7faf8;
+
+      border-color: #dfe7e3;
+
+    }
+
+
+    .worker-navbar.scrolled .worker-nav-links a {
+      color: #111827;
+    }
+
+
+    .worker-navbar.scrolled .worker-nav-links a:hover {
+
+      color: #087f5b;
+
+      background: #eaf6ef;
+
+    }
+
+
+    .worker-navbar.scrolled .worker-nav-links a.active {
+
+      color: #087f5b;
+
+      background: #e2f4ea;
+
+    }
+
+
+    /* WORKER LOGOUT */
+
+    .worker-logout-form {
+      margin: 0;
+    }
+
+
+    .worker-logout {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      padding: 11px 24px;
+
+      border-radius: 28px;
+
+      border: 1px solid rgba(255, 255, 255, 0.35);
+
+      background: transparent;
+
+      color: #ffffff;
+
+      font-size: 17px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
+
+    }
+
+
+    .worker-logout:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+
+    .worker-navbar.scrolled .worker-logout {
+
+      color: #111827;
+
+      border-color: #dfe5e1;
+
+      background: #ffffff;
+
+    }
+
+
+    .worker-navbar.scrolled .worker-logout:hover {
+
+      color: #dc3545;
+
+      background: #fff1f1;
+
+      border-color: #f0caca;
+
+    }
+
+
+    /* WORKER MOBILE */
+
+    @media (max-width: 1100px) {
+
+      .worker-navbar {
+        padding: 0 22px;
+      }
+
+      .worker-center-label {
+        display: none;
+      }
+
+      .worker-nav-links a {
+        padding: 9px 15px;
+        font-size: 14px;
+      }
+
+      .worker-logout {
+        padding: 9px 15px;
+        font-size: 14px;
+      }
+
+    }
+
+
+    @media (max-width: 768px) {
+
+      .worker-navbar {
+        height: 78px;
+        padding: 0 15px;
+      }
+
+      .worker-brand-text small {
+        display: none;
+      }
+
+      .worker-brand-text strong {
+        font-size: 22px;
+      }
+
+      .worker-brand-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+      }
+
+      .worker-nav-links {
+        display: none;
+      }
+
+      .worker-logout {
+        padding: 9px 13px;
+      }
+
+    }
+
+    /* =====================================================
+           FOOTER
+        ====================================================== */
+
+    .site-footer {
+
+      background-color:
+        var(--dark-green);
+
+      color: #d1d5db;
+
+      padding:
+        4rem 0 2rem;
+
+    }
+
+
+    .footer-heading {
+
+      color: white;
+
+      font-weight: 600;
+
+      font-size: 1.1rem;
+
+      margin-bottom: 1.5rem;
+
+    }
+
+
+    .footer-links {
+
+      list-style: none;
+
+      padding: 0;
+
+      margin: 0;
+
+    }
+
+
+    .footer-links li {
+
+      margin-bottom: 0.75rem;
+
+    }
+
+
+    .footer-links a {
+
+      color: #d1d5db;
+
+      text-decoration: none;
+
+      transition: color 0.3s;
+
+      font-size: 0.9rem;
+
+    }
+
+
+    .footer-links a:hover {
+
+      color: var(--primary);
+
+    }
+
+
+    .social-links a {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 36px;
+
+      height: 36px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, 0.1);
+
+      color: white;
+
+      margin-right: 0.5rem;
+
+      transition: all 0.3s;
+
+    }
+
+
+    .social-links a:hover {
+
+      background: var(--primary);
+
+      color: #ffffff;
+
+    }
+
+
+    .footer-bottom {
+
+      border-top:
+        1px solid rgba(255, 255, 255, 0.1);
+
+      margin-top: 3rem;
+
+      padding-top: 1.5rem;
+
+      font-size: 0.85rem;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 20px;
+
+    }
+
+
+    .footer-bottom-links a {
+
+      color: #d1d5db;
+
+      margin-left: 1.5rem;
+
+    }
+
+
+    .footer-bottom-links a:hover {
+
+      color: var(--primary);
+
+    }
+
+
+    @media (max-width: 767px) {
+
+      .footer-bottom {
+
+        flex-direction: column;
+
+        text-align: center;
+
+      }
+
+
+      .footer-bottom-links a {
+
+        margin:
+          0 0.5rem;
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+           SPLASH SCREEN
+        ====================================================== */
+
+    #lamo-splash {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      background:
+        var(--dark-green);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      z-index: 9999;
+
+      color: white;
+
+      transition:
+        opacity 0.5s ease;
+
+    }
+
+
+    .splash-logo {
+
+      font-size: 4rem;
+
+      color: var(--primary);
+
+      margin-bottom: 1rem;
+
+      animation:
+        pulse 1.5s infinite alternate;
+
+    }
+
+
+    @keyframes pulse {
+
+      0% {
+
+        transform: scale(1);
+
+      }
+
+      100% {
+
+        transform: scale(1.1);
+
+      }
+
+    }
+
+
+    .splash-loader {
+
+      width: 40px;
+
+      height: 4px;
+
+      background:
+        rgba(255, 255, 255, 0.2);
+
+      border-radius: 2px;
+
+      margin-top: 2rem;
+
+      overflow: hidden;
+
+      position: relative;
+
+    }
+
+
+    .splash-loader::after {
+
+      content: '';
+
+      position: absolute;
+
+      left: -20px;
+
+      top: 0;
+
+      height: 100%;
+
+      width: 20px;
+
+      background:
+        var(--primary);
+
+      animation:
+        load 1s infinite linear;
+
+    }
+
+
+    @keyframes load {
+
+      0% {
+
+        left: -20px;
+
+      }
+
+      100% {
+
+        left: 100%;
+
+      }
+
+    }
+
+
+    .fade-out {
+
+      opacity: 0;
+
+      pointer-events: none;
+
+    }
+  </style>
+
+
+  {% block extra_css %}{% endblock %}
+
+</head>
+
+
+
+<body>
+
+
+  <!-- =====================================================
+         SPLASH SCREEN
+    ====================================================== -->
+
+  <div id="lamo-splash">
+
+    <div class="splash-logo">
+
+      <i class="bi bi-gear-fill"></i>
+
+    </div>
+
+    <h2 class="fw-bold mb-0">
+      LAMO
+    </h2>
+
+    <p class="text-uppercase small text-success tracking-wider">
+
+      Labour Management System
+
+    </p>
+
+    <div class="splash-loader"></div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+  <header class="site-header" id="siteHeader">
+
+
+    <!-- =================================================
+             NAVBAR
+        ================================================== -->
+
+    {% if user.is_authenticated and user.role == 'WORKER' %}
+
+      <!-- =====================================================
+           WORKER NAVIGATION
+           Separate from the existing user/public navbar.
+           ===================================================== -->
+
+      <nav class="worker-navbar" id="workerNavbar">
+
+        <a href="{% url 'worker_dashboard' %}" class="worker-brand">
+
+          <div class="worker-brand-icon">
+            <i class="bi bi-gear-fill"></i>
+            <i class="bi bi-people-fill"></i>
+          </div>
+
+          <div class="worker-brand-text">
+            <strong>LAMO</strong>
+            <small>LABOUR MANAGEMENT SYSTEM</small>
+          </div>
+
+        </a>
+
+
+        <!-- <div class="worker-center-label">
+          <i class="bi bi-tools"></i>
+          LAMO WORKER CENTER
+        </div> -->
+
+
+        <div class="worker-nav-links">
+
+          <a
+            href="{% url 'worker_dashboard' %}"
+            class="{% if request.resolver_match.url_name == 'worker_dashboard' %}active{% endif %}"
+          >
+            Home
+          </a>
+
+          <a href="{% url 'worker_manage_dashboard' %}">
+            Dashboard
+          </a>
+
+          <a href="#worker-jobs">
+            Services
+          </a>
+
+        </div>
+
+
+        <form
+          method="POST"
+          action="{% url 'logout' %}"
+          class="worker-logout-form"
+        >
+
+          {% csrf_token %}
+
+          <button type="submit" class="worker-logout">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+          </button>
+
+        </form>
+
+      </nav>
+
+    {% else %}
+
+    <nav class="navbar navbar-expand-lg lamo-navbar">
+
+
+      <div class="container">
+
+
+        <!-- =========================================
+                     LOGO
+                ========================================== -->
+
+        <a class="brand-logo" href="{% url 'home' %}" data-aos="fade-down">
+
+
+          <div class="brand-icon-wrap">
+
+            <i class="bi bi-gear-fill"></i>
+
+            <i class="bi bi-people-fill"></i>
+
+          </div>
+
+
+          <div class="brand-text-wrap">
+
+            <span class="brand-name">
+              LAMO
+            </span>
+
+            <span class="brand-sub">
+              Labour Management System
+            </span>
+
+          </div>
+
+        </a>
+
+
+
+        <!-- =========================================
+                     MOBILE TOGGLE
+                ========================================== -->
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+          data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+
+          <i class="bi bi-list fs-2"></i>
+
+        </button>
+
+
+
+        <!-- =========================================
+                     NAVIGATION AREA
+                ========================================== -->
+
+        <div class="collapse navbar-collapse" id="mainNav">
+
+
+          {% if user.is_authenticated %}
+
+
+          <!-- =====================================
+                         AUTHENTICATED USER NAVIGATION
+                    ====================================== -->
+
+          <div class="nav-pill">
+
+            <ul class="navbar-nav" data-aos="fade-down" data-aos-delay="100">
+
+
+              <!-- HOME -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                  href="{% url 'home' %}">
+
+                  Home
+
+                </a>
+
+              </li>
+
+
+              <!-- MY BOOKINGS -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'my_bookings' %}active{% endif %}"
+                  href="{% url 'my_bookings' %}">
+
+                  My Bookings
+
+                </a>
+
+              </li>
+
+
+
+
+              <!-- SERVICES -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'service_page' %}active{% endif %}" href="{% url 'service_page' %}">
+
+                  Services
+
+                </a>
+
+              </li>
+
+              <!-- NOTIFICATIONS -->
+
+              <li class="nav-item">
+
+                <a class="nav-link notification-nav-link {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}"
+                  href="{% url 'notifications' %}"
+                  title="Notifications"
+                  aria-label="Notifications">
+
+                  <i class="bi bi-bell"></i>
+
+                </a>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+
+          <!-- AUTH ACTION -->
+
+          <div class="nav-actions" data-aos="fade-down" data-aos-delay="200">
+
+
+            <a href="{% url 'logout' %}" class="btn-login">
+
+              <i class="bi bi-box-arrow-right me-2">
+              </i>
+
+              Logout
+
+            </a>
+
+
+          </div>
+
+
+          {% else %}
+
+
+          <!-- =====================================
+                         PUBLIC NAVIGATION
+                    ====================================== -->
+
+          <div class="nav-pill">
+
+            <ul class="navbar-nav" data-aos="fade-down" data-aos-delay="100">
+
+
+              <!-- HOME -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                  href="{% url 'home' %}">
+
+                  Home
+
+                </a>
+
+              </li>
+
+
+              <!-- ABOUT -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                  href="{% url 'about' %}">
+
+                  About Us
+
+                </a>
+
+              </li>
+
+
+              <!-- SERVICES -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'service_page' %}active{% endif %}" href="{% url 'service_page' %}">
+
+                  Services
+
+                </a>
+
+              </li>
+
+
+              <!-- WORKERS -->
+<!-- 
+              <li class="nav-item">
+
+                <a class="nav-link" data-section="workers" href="{% url 'home' %}#workers">
+
+                  For Workers
+
+                </a>
+
+              </li>
+
+
+              <!-- EMPLOYERS -->
+
+              <!-- <li class="nav-item">
+
+                <a class="nav-link" data-section="employers" href="{% url 'home' %}#employers">
+
+                  For Employers
+
+                </a>
+
+              </li> --> 
+
+
+              <!-- CONTACT -->
+
+              <li class="nav-item">
+
+                <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">
+
+                  Contact
+
+                </a>
+
+              </li>
+
+
+            </ul>
+
+          </div>
+
+
+          <!-- =====================================
+                         LOGIN / REGISTER
+                    ====================================== -->
+
+          <div class="nav-actions" data-aos="fade-down" data-aos-delay="200">
+
+
+            <!-- LOGIN -->
+
+            <a href="{% url 'login' %}" class="btn-login">
+
+              <i class="bi bi-box-arrow-in-right me-2">
+              </i>
+
+              Login
+
+            </a>
+
+
+            <!-- REGISTER -->
+
+            <a href="{% url 'register' %}" class="btn-register">
+
+              <i class="bi bi-person-plus me-2">
+              </i>
+
+              Register
+
+            </a>
+
+
+          </div>
+
+
+          {% endif %}
+
+
+        </div>
+
+      </div>
+
+    </nav>
+
+    {% endif %}
+
+
+
+    <!-- =================================================
+             PAGE HERO BLOCK
+
+             Home/About/Other pages can insert their hero here.
+        ================================================== -->
+
+    {% block hero %}
+
+    {% endblock %}
+
+
+  </header>
+
+
+
+  <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+  <main>
+
+    {% block content %}
+
+    {% endblock %}
+
+  </main>
+
+
+
+  <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+  <footer class="site-footer">
+
+
+    <div class="container">
+
+
+      <div class="row g-4">
+
+
+        <!-- =========================================
+                     BRAND
+                ========================================== -->
+
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+
+
+          <a class="brand-logo mb-3 d-inline-flex" href="{% url 'home' %}">
+
+
+            <div class="brand-icon-wrap">
+
+              <i class="bi bi-gear-fill"></i>
+
+              <i class="bi bi-people-fill"></i>
+
+            </div>
+
+
+            <div class="brand-text-wrap">
+
+              <span class="brand-name">
+                LAMO
+              </span>
+
+              <span class="brand-sub">
+                Labour Management System
+              </span>
+
+            </div>
+
+
+          </a>
+
+
+          <p class="text-muted pe-lg-4 mt-3" style="font-size: 0.9rem;">
+
+            Connecting employers with skilled workers
+            and making work simple, secure and efficient
+            for everyone.
+
+          </p>
+
+
+          <div class="social-links mt-4">
+
+            <a href="#">
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="#">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+
+            <a href="#">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="#">
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+                     QUICK LINKS
+                ========================================== -->
+
+        <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+
+          <h5 class="footer-heading">
+            Quick Links
+          </h5>
+
+
+          <ul class="footer-links">
+
+
+            <li>
+
+              <a href="{% url 'home' %}">
+                Home
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'about' %}">
+                About Us
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'home' %}#how">
+                How It Works
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'service_page' %}">
+                Services
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'contact' %}">
+                Contact Us
+              </a>
+
+            </li>
+
+
+          </ul>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+                     EMPLOYERS
+                ========================================== -->
+
+        <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+
+          <h5 class="footer-heading">
+            For Employers
+          </h5>
+
+
+          <ul class="footer-links">
+
+
+            <li>
+
+              <a href="{% url 'register' %}">
+                Post a Job
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'register' %}">
+                Browse Workers
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'login' %}">
+                Manage Bookings
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'login' %}">
+                Payments
+              </a>
+
+            </li>
+
+
+          </ul>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+                     WORKERS
+                ========================================== -->
+
+        <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="300">
+
+
+          <h5 class="footer-heading">
+            For Workers
+          </h5>
+
+
+          <ul class="footer-links">
+
+
+            <li>
+
+              <a href="{% url 'register' %}">
+                Find Jobs
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'login' %}">
+                My Bookings
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'login' %}">
+                My Earnings
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="{% url 'login' %}">
+                Profile
+              </a>
+
+            </li>
+
+
+          </ul>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+                     CONTACT
+                ========================================== -->
+
+        <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="400">
+
+
+          <h5 class="footer-heading">
+            Contact Info
+          </h5>
+
+
+          <ul class="footer-links">
+
+
+            <li>
+
+              <i class="bi bi-telephone-fill text-success me-2">
+              </i>
+
+              +91 98765 43210
+
+            </li>
+
+
+            <li>
+
+              <i class="bi bi-envelope-fill text-success me-2">
+              </i>
+
+              support@lamo.com
+
+            </li>
+
+
+            <li>
+
+              <i class="bi bi-geo-alt-fill text-success me-2">
+              </i>
+
+              123, Green Street,
+              Coimbatore - 641001
+
+            </li>
+
+
+          </ul>
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- =============================================
+                 FOOTER BOTTOM
+            ============================================== -->
+
+      <div class="footer-bottom" data-aos="fade-in" data-aos-delay="500">
+
+
+        <p class="mb-0">
+
+          &copy; 2026 LAMO Labour Management System.
+          All Rights Reserved.
+
+        </p>
+
+
+        <div class="footer-bottom-links">
+
+          <a href="#">
+            Privacy Policy
+          </a>
+
+          <a href="#">
+            Terms &amp; Conditions
+          </a>
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- =====================================================
+         BOOTSTRAP JS
+    ====================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+
+
+  <!-- =====================================================
+         AOS JS
+    ====================================================== -->
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+  </script>
+
+
+
+  <script>
+
+    /* =====================================================
+       AOS
+    ====================================================== */
+
+    AOS.init({
+
+      duration: 800,
+
+      easing: 'ease-in-out',
+
+      once: true,
+
+      offset: 50
+
+    });
+
+
+
+    /* =====================================================
+       SPLASH SCREEN
+    ====================================================== */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const splash =
+          document.getElementById(
+            "lamo-splash"
+          );
+
+
+        if (
+          !sessionStorage.getItem(
+            "lamo_splash_shown"
+          )
+        ) {
+
+          setTimeout(
+            () => {
+
+              splash.classList.add(
+                "fade-out"
+              );
+
+
+              sessionStorage.setItem(
+                "lamo_splash_shown",
+                "true"
+              );
+
+
+              setTimeout(
+                () => {
+
+                  splash.style.display =
+                    "none";
+
+                },
+                500
+              );
+
+            },
+            1500
+          );
+
+        }
+
+        else {
+
+          splash.style.display =
+            "none";
+
+        }
+
+      }
+    );
+
+
+
+
+
+    /* =====================================================
+       WORKER NAVBAR SCROLL EFFECT
+       Transparent at top -> white on scroll.
+    ====================================================== */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const workerNavbar =
+          document.getElementById("workerNavbar");
+
+        if (!workerNavbar) return;
+
+
+        function updateWorkerNavbar() {
+
+          if (window.scrollY > 50) {
+
+            workerNavbar.classList.add("scrolled");
+
+          } else {
+
+            workerNavbar.classList.remove("scrolled");
+
+          }
+
+        }
+
+
+        window.addEventListener(
+          "scroll",
+          updateWorkerNavbar
+        );
+
+
+        updateWorkerNavbar();
+
+      }
+    );
+
+    /* =====================================================
+       NAVBAR SCROLL EFFECT
+    ====================================================== */
+
+    window.addEventListener(
+      "scroll",
+      function () {
+
+        const navbar =
+          document.querySelector(
+            ".navbar"
+          );
+
+
+        if (!navbar) return;
+
+
+        if (window.scrollY > 40) {
+
+          navbar.classList.add(
+            "scrolled"
+          );
+
+        }
+
+        else {
+
+          navbar.classList.remove(
+            "scrolled"
+          );
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       NAVBAR PAGE ACTIVE STATE
+
+       This makes sure when we click:
+
+       Home     -> Home active
+       About    -> About active
+       My Bookings -> My Bookings active
+
+       Django handles this using the
+       request.resolver_match.url_name
+       in the HTML above.
+    ====================================================== */
+
+
+    /* =====================================================
+       SMOOTH SECTION NAVIGATION
+    ====================================================== */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+
+        const hashLinks =
+          document.querySelectorAll(
+            'a[href*="#"]'
+          );
+
+
+        hashLinks.forEach(
+          function (link) {
+
+            link.addEventListener(
+              "click",
+              function (event) {
+
+
+                const href =
+                  this.getAttribute(
+                    "href"
+                  );
+
+
+                if (!href) return;
+
+
+                const hashIndex =
+                  href.indexOf("#");
+
+
+                if (
+                  hashIndex === -1
+                ) {
+
+                  return;
+
+                }
+
+
+                const hash =
+                  href.substring(
+                    hashIndex
+                  );
+
+
+                const target =
+                  document.querySelector(
+                    hash
+                  );
+
+
+                /*
+                 * Only smooth-scroll if
+                 * target exists on current page.
+                 */
+
+                if (target) {
+
+                  event.preventDefault();
+
+
+                  const navbarHeight =
+                    document.querySelector(
+                      ".navbar"
+                    )?.offsetHeight || 80;
+
+
+                  const targetPosition =
+                    target.getBoundingClientRect()
+                      .top
+                    +
+                    window.scrollY
+                    -
+                    navbarHeight
+                    -
+                    25;
+
+
+                  window.scrollTo({
+
+                    top:
+                      targetPosition,
+
+                    behavior:
+                      "smooth"
+
+                  });
+
+                }
+
+              }
+            );
+
+          }
+        );
+
+      }
+    );
+
+  </script>
+
+
+  {% block extra_js %}
+
+  {% endblock %}
+
+  <!-- =========================================================
+       AI SERVICE ASSISTANT WIDGET
+  ========================================================= -->
+  <div id="ai-assistant-widget" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999;">
+    <button id="ai-assistant-toggle" title="AI Service Matcher" style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #16a34a, #087f5b); color: white; border: none; box-shadow: 0 8px 24px rgba(8,127,91,0.35); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; transition: transform 0.3s ease;">
+      <i class="bi bi-robot"></i>
+    </button>
+
+    <div id="ai-chat-box" style="display: none; position: absolute; bottom: 70px; right: 0; width: 350px; max-width: 90vw; background: white; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.18); border: 1px solid #e5e7eb; overflow: hidden; flex-direction: column;">
+      <div style="background: linear-gradient(135deg, #042f1f, #16a34a); color: white; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="bi bi-magic" style="font-size: 18px; color: #4ade80;"></i>
+          <strong style="font-size: 14px;">AI Service Matcher</strong>
+        </div>
+        <button id="ai-chat-close" style="background: none; border: none; color: white; font-size: 18px; cursor: pointer;"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <div id="ai-messages" style="padding: 15px; height: 260px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 10px; background: #f9fafb;">
+        <div style="background: white; padding: 10px 14px; border-radius: 12px; border: 1px solid #e5e7eb; color: #374151;">
+          👋 Hi! Tell me what work you need done (e.g., <em>"I need an electrician for wiring repair in Kochi"</em>).
+        </div>
+      </div>
+
+      <div style="padding: 10px; border-top: 1px solid #e5e7eb; background: white; display: flex; gap: 6px;">
+        <input type="text" id="ai-input" placeholder="Type your need..." style="flex: 1; border-radius: 20px; border: 1px solid #d1d5db; padding: 7px 14px; font-size: 13px; outline: none;">
+        <button id="ai-send" style="background: #16a34a; color: white; border: none; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+          <i class="bi bi-send-fill" style="font-size: 13px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('ai-assistant-toggle');
+    const chatBox = document.getElementById('ai-chat-box');
+    const closeBtn = document.getElementById('ai-chat-close');
+    const sendBtn = document.getElementById('ai-send');
+    const input = document.getElementById('ai-input');
+    const messages = document.getElementById('ai-messages');
+
+    if(toggle && chatBox && closeBtn) {
+      toggle.addEventListener('click', () => {
+        chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
+      });
+      closeBtn.addEventListener('click', () => {
+        chatBox.style.display = 'none';
+      });
+    }
+
+    function appendMessage(text, isUser = false) {
+      const msgDiv = document.createElement('div');
+      msgDiv.style.padding = '10px 14px';
+      msgDiv.style.borderRadius = '12px';
+      msgDiv.style.maxWidth = '85%';
+      if(isUser) {
+        msgDiv.style.background = '#16a34a';
+        msgDiv.style.color = 'white';
+        msgDiv.style.alignSelf = 'flex-end';
+      } else {
+        msgDiv.style.background = 'white';
+        msgDiv.style.color = '#374151';
+        msgDiv.style.border = '1px solid #e5e7eb';
+        msgDiv.style.alignSelf = 'flex-start';
+      }
+      msgDiv.innerHTML = text;
+      messages.appendChild(msgDiv);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      appendMessage(text, true);
+
+      const loadingMessage = document.createElement('div');
+      loadingMessage.dataset.loading = 'true';
+      loadingMessage.style.padding = '10px 14px';
+      loadingMessage.style.borderRadius = '12px';
+      loadingMessage.style.maxWidth = '85%';
+      loadingMessage.style.background = 'white';
+      loadingMessage.style.color = '#374151';
+      loadingMessage.style.border = '1px solid #e5e7eb';
+      loadingMessage.style.alignSelf = 'flex-start';
+      loadingMessage.innerHTML = '<i class="bi bi-hourglass-split"></i> Matching service...';
+      messages.appendChild(loadingMessage);
+      messages.scrollTop = messages.scrollHeight;
+
+      try {
+        const response = await fetch('/ai/assistant/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Accept': 'application/json'
+          },
+          credentials: 'same-origin',
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        const loadingNode = messages.querySelector('[data-loading="true"]');
+        if (loadingNode) loadingNode.remove();
+
+        if (!response.ok) {
+          appendMessage('The AI service request could not be completed right now. Please try again.', false);
+          return;
+        }
+
+        if (!data || !data.success) {
+          appendMessage(data && data.message ? data.message : 'Could not find matching service.', false);
+          return;
+        }
+
+        if (data.type === 'chat' || data.type === 'login_required') {
+          appendMessage(data.message || 'I can help you find the right service.', false);
+          return;
+        }
+
+        const service = data.service;
+        if (!service) {
+          appendMessage('I could not find a matching service for your request.', false);
+          return;
+        }
+
+        let reply = `<strong>Matched Service: ${service.name}</strong><br>${service.description || ''}`;
+        if (service.price) {
+          reply += `<br><em>Estimated Price: ₹${service.price}</em>`;
+        }
+
+        if (data.workers && data.workers.length > 0) {
+          reply += `<br><br><strong>Available Workers:</strong><ul style="margin: 4px 0; padding-left: 18px;">`;
+          data.workers.forEach(w => {
+            reply += `<li>${w.name} (${w.district || 'Local'}) - Rating: ${w.rating || 'New'}</li>`;
+          });
+          reply += `</ul>`;
+        }
+
+        reply += `<br><a href="/services/${service.id}/" style="color: #16a34a; font-weight: 600; text-decoration: underline;">View & Book Service &rarr;</a>`;
+        appendMessage(reply, false);
+      } catch (e) {
+        const loadingNode = messages.querySelector('[data-loading="true"]');
+        if (loadingNode) loadingNode.remove();
+        appendMessage('An error occurred. Please try again.', false);
+      }
+    }
+
+    if(sendBtn && input) {
+      sendBtn.addEventListener('click', handleSend);
+      input.addEventListener('keypress', function(e) {
+        if(e.key === 'Enter') handleSend();
+      });
+    }
+  });
+  </script>
+
+</body>
+
+</html>
